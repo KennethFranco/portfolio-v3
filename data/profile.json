@@ -1,0 +1,84 @@
+{
+  "personal": {
+    "name": "Ken Franco",
+    "title": "IT Manager and Full-Stack Software Engineer",
+    "email": "hello@kenfran.co",
+    "bio": "I'm an IT Manager and Full-Stack Software Engineer at MedGrocer, leading Software Engineering for Medicine Platforms and driving AI and DevSecOps adoption across the team — deliberately, one well-tested increment at a time.",
+    "bioLong": "I fell in love with the idea of building systems during my initial programming classes in high school. That curiosity about turning messy, real-world problems into working software stuck with me, and I ended up taking BS Management Information Systems at Ateneo de Manila University — eventually leading my Capstone Group as their Project Manager in delivering an end-to-end technical solution for a local printing chain in the Philippines.\n\nCurrently, I'm an IT Manager and Full-Stack Software Engineer at MedGrocer, a healthcare company based in the Philippines. We focus on providing holistic, end-to-end healthcare solutions for millions of Filipinos nationwide. I lead the Software Engineering efforts for the Medicine Platforms arm of MedGrocer, partnering closely with other companies and HMOs to greatly increase Filipinos' access to reliable and affordable medicines. In addition to this, I also lead the adoption of DevSecOps practices for the entire IT Team — championing a \"slow science\" approach to how we ship: resisting the urge to rush, and instead building deliberately, testing thoroughly, and improving incrementally so what we build actually lasts.\n\nLooking ahead, I was recently awarded the MEXT Scholarship from the Japanese Embassy of the Philippines. I plan to begin my studies in Japan next year, researching how to better build resilient healthcare systems in the Philippines for scale — drawing upon my industry experience building patient-facing platforms that serve over a million Filipinos to inform how emerging economies can make quality healthcare more accessible and affordable.",
+    "heroHeadline": "I build systems that over a million Filipinos rely on.",
+    "stats": [
+      { "label": "Years experience", "value": "+3" },
+      { "label": "Filipinos served yearly", "value": "+1M" },
+      { "label": "Software Engineers led", "value": "10+" }
+    ],
+    "socials": {
+      "github": "https://github.com/KennethFranco",
+      "linkedin": "https://ph.linkedin.com/in/kenneth-laurenz-franco-162b94200"
+    }
+  },
+  "experience": [
+    {
+      "id": "medgrocer-it-manager",
+      "period": "Jan 2026 — Present",
+      "company": "MedGrocer",
+      "role": "IT Manager & Full-Stack Software Engineer",
+      "description": "I lead Software Engineering for MedGrocer's Medicine Platforms arm, including ForwardMG, our flagship end-to-end healthcare platform, and lead a team of 4 Software Engineers. I work closely with the CEO and other department heads, and lead sprints for Medicine Platforms — engaging with software engineers, QA engineers, designers, and other business unit officers. I'm also piloting and researching best practices for DevSecOps and AI adoption across the IT department, exploring Spec-Driven Development and CircleCI-based CI/CD workflows.",
+      "tags": ["Google Cloud Platform", "Next.js", "CircleCI", "Claude", "Airtable"],
+      "url": "https://forwardmg.ph/about-us"
+    },
+    {
+      "id": "medgrocer-it-associate-manager",
+      "period": "Feb 2025 — Dec 2025",
+      "company": "MedGrocer",
+      "role": "IT Associate Manager",
+      "description": "I led Software Engineering for MedGrocer's Medicine Platforms arm, building patient-facing systems for partner companies, HMOs, and other institutions. I owned the end-to-end order lifecycle — from submission through fulfillment — on internally built systems serving over 1 million Filipinos a year.",
+      "tags": ["Airtable", "GatsbyJS", "Next.js", "React.js", "Make.com"],
+      "url": "https://medgrocer.com"
+    }
+  ],
+  "education": [
+    {
+      "id": "mext-scholarship",
+      "institution": "Japan MEXT Scholarship — Philippine Embassy",
+      "degree": "MS in Computer Science (Expected)",
+      "period": "2027 — 2029",
+      "description": "Recently awarded the Japan MEXT scholarship through the Philippine Embassy to pursue a Master's degree in a Computer Science-related field.",
+      "url": "https://www.ph.emb-japan.go.jp/itpr_en/00_000193.html"
+    },
+    {
+      "id": "ateneo-de-manila",
+      "institution": "Ateneo de Manila University",
+      "degree": "BS Management Information Systems",
+      "period": "2019 — 2023",
+      "description": "Graduated with Cum Laude honors, top 10% of the batch, with a 3.62/4.00 QPI. Double specialization in Enterprise Systems and Data Science.",
+      "url": "https://www.ateneo.edu/sose/discs/academics/undergraduate"
+    }
+  ],
+  "skills": ["GCP", "Next.js", "CircleCI", "Claude"],
+  "projects": [
+    {
+      "id": "lorem-ipsum-app",
+      "title": "Lorem Ipsum App",
+      "description": "Web app, lorem ipsum stack.",
+      "stack": ["Lorem", "Ipsum"],
+      "demoUrl": "https://example.com",
+      "repoUrl": "https://github.com"
+    },
+    {
+      "id": "dolor-portal",
+      "title": "Dolor Portal",
+      "description": "Internal portal, sit amet.",
+      "stack": ["Dolor", "Sitamet"],
+      "demoUrl": "https://example.com",
+      "repoUrl": "https://github.com"
+    },
+    {
+      "id": "consectetur-mobile",
+      "title": "Consectetur Mobile",
+      "description": "Android app, adipiscing elit.",
+      "stack": ["Consectetur", "Adipiscing"],
+      "demoUrl": "https://example.com",
+      "repoUrl": "https://github.com"
+    }
+  ]
+}

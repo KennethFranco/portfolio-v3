@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/modernist-961709a8-ddf6-4033-93c7-10c05642eafe/styles.css">
+<script src="_ds/modernist-961709a8-ddf6-4033-93c7-10c05642eafe/_ds_bundle.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<style>
+  :root{--font-heading:'Lato',sans-serif;--font-body:'Lato',sans-serif;}
+  body{margin:0;background:var(--color-bg);}
+  a{color:var(--color-accent-700);text-decoration:none;}
+  a:hover{color:var(--color-accent);}
+  .kf-stripe{background-image:repeating-linear-gradient(45deg,color-mix(in srgb,var(--color-text) 8%,transparent),color-mix(in srgb,var(--color-text) 8%,transparent) 2px,transparent 2px,transparent 10px);}
+  .kf-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;}
+  .kf-page{padding-inline:40px;}
+  .kf-island-btn{padding:9px 18px;font-family:'Lato',sans-serif;font-weight:700;font-size:13px;cursor:pointer;border-right:1px solid var(--color-divider);}
+  .kf-island-btn:last-child{border-right:none;}
+  .kf-term-input{background:transparent;border:none;outline:none;color:var(--color-text);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;flex:1;caret-color:var(--color-accent);}
+  .kf-avatar{width:28px;height:28px;border:2px solid var(--color-text);flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--color-bg);}
+  .kf-chat-input{background:var(--color-surface);border:1px solid var(--color-divider);padding:10px 12px;font-family:'Lato',sans-serif;font-size:14px;flex:1;}
+</style>
+</helmet>
+
+<div style="position:relative;min-height:100vh;">
+
+  <div style="position:sticky;top:16px;z-index:50;display:flex;justify-content:center;pointer-events:none;">
+    <div style="display:inline-flex;border:2px solid var(--color-text);background:var(--color-bg);pointer-events:all;box-shadow:var(--shadow-md);">
+      <div class="kf-island-btn" style="{{ btnStyleDefault }}" onClick="{{ setDefault }}">default</div>
+      <div class="kf-island-btn" style="{{ btnStyleTerminal }}" onClick="{{ setTerminal }}">terminal</div>
+      <div class="kf-island-btn" style="{{ btnStyleAI }}" onClick="{{ setAI }}">ai</div>
+    </div>
+  </div>
+
+  <sc-if value="{{ isDefault }}" hint-placeholder-val="{{ true }}">
+  <div style="width:100%;background:var(--color-bg);color:var(--color-text);display:flex;">
+
+    <div style="width:340px;flex-shrink:0;position:sticky;top:0;align-self:flex-start;height:100vh;padding:64px 40px;display:flex;flex-direction:column;gap:32px;border-right:2px solid var(--color-divider);box-sizing:border-box;">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:44px;height:44px;border:2px solid var(--color-text);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg viewBox="0 0 64 64" width="30" height="30" fill="none" stroke="var(--color-text)" stroke-width="3">
+            <circle cx="32" cy="38" r="20"/><circle cx="19" cy="15" r="7"/><circle cx="46" cy="14" r="9"/><circle cx="46" cy="14" r="4"/>
+            <circle cx="25" cy="35" r="2.4" fill="var(--color-text)"/><circle cx="39" cy="35" r="2.4" fill="var(--color-text)"/>
+            <path d="M22 46 L28 43 L32 46 L36 43 L42 46" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div style="font-weight:900;font-size:22px;">KF</div>
+      </div>
+      <div>
+        <div style="font-weight:900;font-size:30px;line-height:1.15;margin-bottom:8px;">Kenneth Franco</div>
+        <div style="font-size:15px;font-weight:700;color:var(--color-accent-700);">Software Engineer</div>
+      </div>
+      <p style="font-size:14px;line-height:1.6;opacity:0.75;">Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt.</p>
+      <div style="display:flex;flex-direction:column;gap:14px;font-weight:700;font-size:14px;margin-top:16px;">
+        <a href="#about">01 — About</a>
+        <a href="#experience">02 — Experience</a>
+        <a href="#skills">03 — Skills</a>
+        <a href="#contact">04 — Contact</a>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:auto;padding-top:24px;">
+        <div style="width:36px;height:36px;border:1px solid var(--color-divider);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;">GH</div>
+        <div style="width:36px;height:36px;border:1px solid var(--color-divider);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;">IN</div>
+        <div style="width:36px;height:36px;border:1px solid var(--color-divider);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;">@</div>
+      </div>
+    </div>
+
+    <div style="flex:1;min-width:0;">
+      <div class="kf-grid kf-page" style="padding-block:96px;border-bottom:2px solid var(--color-divider);">
+        <div style="grid-column:1/8;">
+          <div style="font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent-700);margin-bottom:20px;">01 — Intro</div>
+          <h1 style="font-weight:900;font-size:64px;line-height:1.05;margin-bottom:24px;">Lorem ipsum dolor sit amet, consectetur adipiscing.</h1>
+          <p style="font-size:18px;line-height:1.65;max-width:520px;opacity:0.8;margin-bottom:32px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim ad minim veniam.</p>
+          <div style="display:flex;gap:12px;">
+            <div class="btn btn-primary">View resume</div>
+            <div class="btn btn-secondary">Get in touch</div>
+          </div>
+        </div>
+        <div style="grid-column:8/13;">
+          <div class="kf-stripe grayscale" style="width:100%;aspect-ratio:3/4;border:2px solid var(--color-text);display:flex;align-items:center;justify-content:center;">
+            <div style="font-family:monospace;font-size:12px;color:var(--color-neutral-700);text-align:center;">PORTRAIT<br/>PHOTO</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kf-grid kf-page" style="padding-block:40px;border-bottom:2px solid var(--color-divider);">
+        <div style="grid-column:1/5;border-right:1px solid var(--color-divider);">
+          <div style="font-weight:900;font-size:40px;">+3</div>
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;opacity:0.6;">Years lorem</div>
+        </div>
+        <div style="grid-column:5/9;border-right:1px solid var(--color-divider);">
+          <div style="font-weight:900;font-size:40px;">+12</div>
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;opacity:0.6;">Ipsum projects</div>
+        </div>
+        <div style="grid-column:9/13;">
+          <div style="font-weight:900;font-size:40px;">+2</div>
+          <div style="font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;opacity:0.6;">Dolor internships</div>
+        </div>
+      </div>
+
+      <div class="kf-grid kf-page" id="about" style="padding-block:80px;border-bottom:2px solid var(--color-divider);">
+        <div style="grid-column:1/4;">
+          <div style="font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent-700);margin-bottom:12px;">02 — About</div>
+          <h2 style="font-size:28px;">About</h2>
+        </div>
+        <div style="grid-column:4/13;font-size:17px;line-height:1.75;opacity:0.85;">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+          <br/><br/>
+          Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        </div>
+      </div>
+
+      <div class="kf-page" id="experience" style="padding-block:80px;border-bottom:2px solid var(--color-divider);">
+        <div class="kf-grid" style="margin-bottom:40px;">
+          <div style="grid-column:1/4;">
+            <div style="font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent-700);margin-bottom:12px;">03 — Experience</div>
+            <h2 style="font-size:28px;">Work experience</h2>
+          </div>
+        </div>
+        <div class="kf-grid" style="padding:28px 0;border-top:2px solid var(--color-divider);">
+          <div style="grid-column:1/3;font-size:13px;font-weight:700;color:var(--color-neutral-700);">2024 — Present</div>
+          <div style="grid-column:3/7;font-weight:900;font-size:20px;">Company Name One</div>
+          <div style="grid-column:7/13;font-size:14px;opacity:0.8;line-height:1.6;">Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt.
+            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;"><div class="tag tag-outline">Lorem</div><div class="tag tag-outline">Ipsum</div><div class="tag tag-outline">Dolor</div></div>
+          </div>
+        </div>
+        <div class="kf-grid" style="padding:28px 0;border-top:2px solid var(--color-divider);">
+          <div style="grid-column:1/3;font-size:13px;font-weight:700;color:var(--color-neutral-700);">2023 — 2024</div>
+          <div style="grid-column:3/7;font-weight:900;font-size:20px;">Company Name Two</div>
+          <div style="grid-column:7/13;font-size:14px;opacity:0.8;line-height:1.6;">Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip.
+            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;"><div class="tag tag-outline">Sitamet</div><div class="tag tag-outline">Consectetur</div></div>
+          </div>
+        </div>
+        <div class="kf-grid" style="padding:28px 0;border-top:2px solid var(--color-divider);border-bottom:2px solid var(--color-divider);">
+          <div style="grid-column:1/3;font-size:13px;font-weight:700;color:var(--color-neutral-700);">2022 — 2023</div>
+          <div style="grid-column:3/7;font-weight:900;font-size:20px;">Company Name Three</div>
+          <div style="grid-column:7/13;font-size:14px;opacity:0.8;line-height:1.6;">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.
+            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;"><div class="tag tag-outline">Adipiscing</div><div class="tag tag-outline">Eiusmod</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kf-grid kf-page" id="skills" style="padding-block:80px;border-bottom:2px solid var(--color-divider);">
+        <div style="grid-column:1/4;">
+          <div style="font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent-700);margin-bottom:12px;">04 — Skills</div>
+          <h2 style="font-size:28px;">Skills</h2>
+        </div>
+        <div style="grid-column:4/13;display:flex;flex-wrap:wrap;gap:10px;">
+          <div class="tag tag-accent">Lorem</div><div class="tag tag-accent">Ipsum</div><div class="tag tag-accent">Dolor</div>
+          <div class="tag tag-accent">Sitamet</div><div class="tag tag-accent">Consectetur</div><div class="tag tag-accent">Adipiscing</div>
+          <div class="tag tag-accent">Eiusmod</div><div class="tag tag-accent">Tempor</div><div class="tag tag-accent">Incididunt</div>
+        </div>
+      </div>
+
+      <div id="contact" style="background:var(--color-accent);color:var(--color-bg);padding:96px 40px;display:flex;flex-direction:column;gap:24px;">
+        <div style="font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;">05 — Contact</div>
+        <h2 style="font-size:48px;font-weight:900;max-width:560px;line-height:1.1;">Lorem ipsum dolor sit amet, let's talk.</h2>
+        <div style="display:flex;gap:16px;align-items:center;">
+          <div class="btn" style="background:var(--color-bg);color:var(--color-accent-700);">Send an email</div>
+          <div style="font-weight:700;font-size:15px;">hello@kennethfranco.com</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isTerminal }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;background:{{ termBg }};color:{{ termText }};font-family:ui-monospace,SFMono-Regular,Menlo,monospace;display:flex;flex-direction:column;z-index:10;">
+    <div style="padding:14px 20px;border-bottom:2px solid {{ termDivider }};font-size:13px;display:flex;justify-content:space-between;">
+      <div style="font-weight:700;">kennethfranco.com — terminal ({{ cwdPath }})</div>
+      <div style="opacity:0.6;">tab: complete · ↑↓: history · type 'help'</div>
+    </div>
+    <div ref="{{ termRef }}" style="flex:1;overflow-y:auto;padding:20px;font-size:14px;line-height:1.7;">
+      <sc-for list="{{ termHistory }}" as="entry" hint-placeholder-count="1">
+        <div style="margin-bottom:14px;">
+          <sc-if value="{{ entry.cmd }}" hint-placeholder-val="{{ false }}">
+            <div style="color:{{ termPrompt }};font-weight:700;">guest@kennethfranco:~$ {{ entry.cmd }}</div>
+          </sc-if>
+          <div style="white-space:pre-wrap;opacity:0.85;">{{ entry.output }}</div>
+          <sc-for list="{{ entry.links }}" as="lnk" hint-placeholder-count="0">
+            <div><a href="{{ lnk.href }}" target="_blank" style="color:{{ termPrompt }};text-decoration:underline;">→ {{ lnk.label }}</a></div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;padding:14px 20px;border-top:2px solid {{ termDivider }};">
+      <div style="color:{{ termPrompt }};font-weight:700;">guest@kennethfranco:~$</div>
+      <input class="kf-term-input" style="color:{{ termText }};caret-color:{{ termPrompt }};" value="{{ termInput }}" onChange="{{ onTermChange }}" onKeyDown="{{ onTermKeyDown }}" autoFocus="{{ true }}" placeholder="type a command... (try 'help')"/>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{ isAI }}" hint-placeholder-val="{{ false }}">
+  <div style="position:fixed;inset:0;background:var(--color-bg);color:var(--color-text);z-index:10;display:flex;flex-direction:column;align-items:center;">
+    <div style="width:100%;max-width:720px;flex:1;display:flex;flex-direction:column;padding:32px 24px 0;box-sizing:border-box;min-height:0;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;">
+        <div>
+          <div style="font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent-700);margin-bottom:8px;">Ask Kenneth — AI</div>
+          <div style="font-size:15px;opacity:0.7;">Answers are generated from placeholder profile data for this mockup.</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+          <div class="btn btn-secondary" style="font-size:12px;padding:6px 12px;" onClick="{{ copyTranscript }}">Copy conversation</div>
+          <div style="font-size:11px;opacity:0.6;height:14px;">{{ copyStatus }}</div>
+        </div>
+      </div>
+
+      <div style="display:inline-flex;border:2px solid var(--color-text);width:fit-content;margin-bottom:20px;">
+        <div class="kf-island-btn" style="white-space:nowrap;font-size:12px;{{ btnStyleAskMode }}" onClick="{{ setAskMode }}">Ask a question</div>
+        <div class="kf-island-btn" style="white-space:nowrap;font-size:12px;{{ btnStyleJdMode }}" onClick="{{ setJdMode }}">Match a job description</div>
+      </div>
+
+      <div ref="{{ chatRef }}" style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:14px;padding-bottom:24px;">
+        <sc-for list="{{ chatMessages }}" as="msg" hint-placeholder-count="1">
+          <div style="display:flex;flex-direction:column;">
+            <div style="{{ msg.rowStyle }}">
+              <sc-if value="{{ msg.isBot }}" hint-placeholder-val="{{ false }}">
+                <div class="kf-avatar">
+                  <svg viewBox="0 0 64 64" width="18" height="18" fill="none" stroke="var(--color-text)" stroke-width="4">
+                    <circle cx="32" cy="38" r="20"/><circle cx="19" cy="15" r="7"/><circle cx="46" cy="14" r="9"/><circle cx="46" cy="14" r="4"/>
+                    <circle cx="25" cy="35" r="3" fill="var(--color-text)"/><circle cx="39" cy="35" r="3" fill="var(--color-text)"/>
+                  </svg>
+                </div>
+              </sc-if>
+              <div style="display:flex;flex-direction:column;gap:6px;max-width:75%;">
+                <div style="{{ msg.bubbleStyle }}">{{ msg.content }}</div>
+                <sc-if value="{{ msg.isBot }}" hint-placeholder-val="{{ false }}">
+                  <div style="display:flex;gap:10px;align-items:center;padding-left:2px;">
+                    <sc-if value="{{ msg.tag }}" hint-placeholder-val="{{ false }}">
+                      <div style="font-size:10px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;opacity:0.5;">{{ msg.tag }}</div>
+                    </sc-if>
+                    <sc-if value="{{ msg.jumpSection }}" hint-placeholder-val="{{ false }}">
+                      <a href="javascript:void(0)" onClick="{{ msg.onJump }}" style="font-size:11px;font-weight:700;color:var(--color-accent-700);">→ {{ msg.jumpLabel }}</a>
+                    </sc-if>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+            <sc-if value="{{ msg.seen }}" hint-placeholder-val="{{ false }}">
+              <div style="align-self:flex-end;font-size:11px;opacity:0.5;margin-top:4px;margin-right:2px;">Seen</div>
+            </sc-if>
+          </div>
+        </sc-for>
+        <sc-if value="{{ chatLoading }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="kf-avatar">
+              <svg viewBox="0 0 64 64" width="18" height="18" fill="none" stroke="var(--color-text)" stroke-width="4">
+                <circle cx="32" cy="38" r="20"/><circle cx="19" cy="15" r="7"/><circle cx="46" cy="14" r="9"/><circle cx="46" cy="14" r="4"/>
+              </svg>
+            </div>
+            <div style="font-size:14px;opacity:0.6;">thinking…</div>
+          </div>
+        </sc-if>
+        <sc-if value="{{ showChips }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <sc-for list="{{ suggestedChips }}" as="chip" hint-placeholder-count="0">
+              <div style="cursor:pointer;white-space:nowrap;border:1px solid var(--color-accent);color:var(--color-accent-700);font-size:12px;padding:6px 12px;" onClick="{{ chip.onClick }}">{{ chip.label }}</div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ followUp }}" hint-placeholder-val="{{ false }}">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <div style="cursor:pointer;white-space:nowrap;background:var(--color-accent-100);color:var(--color-accent-800);font-size:12px;padding:6px 12px;" onClick="{{ onFollowUpClick }}">{{ followUp }}</div>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+
+    <sc-if value="{{ isAskMode }}" hint-placeholder-val="{{ true }}">
+      <div style="width:100%;max-width:720px;display:flex;gap:10px;padding:20px 24px 40px;box-sizing:border-box;">
+        <input class="kf-chat-input" value="{{ chatInput }}" onChange="{{ onChatChange }}" onKeyDown="{{ onChatKeyDown }}" placeholder="Ask about experience, skills, projects…"/>
+        <div class="btn btn-primary" onClick="{{ sendChat }}">Send</div>
+      </div>
+    </sc-if>
+    <sc-if value="{{ isJdMode }}" hint-placeholder-val="{{ false }}">
+      <div style="width:100%;max-width:720px;display:flex;flex-direction:column;gap:10px;padding:0 24px 40px;box-sizing:border-box;">
+        <textarea class="kf-chat-input" style="min-height:100px;resize:vertical;" value="{{ jdInput }}" onChange="{{ onJdChange }}" placeholder="Paste a job description — I'll highlight matching skills and experience…"></textarea>
+        <div class="btn btn-primary" style="width:fit-content;" onClick="{{ sendJd }}">Match against profile</div>
+      </div>
+    </sc-if>
+  </div>
+  </sc-if>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const HELP_TEXT = `Available commands:
+  help              show this list
+  about             who I am
+  experience        work history
+  projects [name]   list or drill into a project
+  skills            tech stack
+  contact           how to reach me (clickable)
+  resume            open resume (clickable)
+  whoami            current user
+  theme             toggle terminal theme
+  history           show command history
+  man <command>     manual entry
+  --- filesystem (saved to your browser) ---
+  pwd, ls, cd <dir>, cat <file>, mkdir <dir>, touch <file>, echo <text> > <file>, rm <name>
+  clear             clear the screen
+Tab completes commands/filenames. ↑/↓ recall history.`;
+
+const PROJECTS = {
+  'lorem-ipsum-app': { desc: 'Web app, lorem ipsum stack.', stack: 'Lorem, Ipsum' },
+  'dolor-portal': { desc: 'Internal portal, sit amet.', stack: 'Dolor, Sitamet' },
+  'consectetur-mobile': { desc: 'Android app, adipiscing elit.', stack: 'Consectetur, Adipiscing' },
+};
+
+const ALL_COMMANDS = ['help','about','experience','projects','skills','contact','resume','whoami','sudo','theme','history','man','pwd','ls','cd','cat','mkdir','touch','rm','echo','clear'];
+
+const FS_KEY = 'kf_terminal_fs_v1';
+
+function defaultFs() {
+  return {
+    type: 'dir', children: {
+      home: { type: 'dir', children: {
+        guest: { type: 'dir', children: {
+          'about.txt': { type: 'file', content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Software engineer, MIS background.' },
+          'skills.txt': { type: 'file', content: 'Lorem, Ipsum, Dolor, Sitamet, Consectetur, Adipiscing, Eiusmod, Tempor, Incididunt' },
+          'contact.txt': { type: 'file', content: 'hello@kennethfranco.com' },
+          projects: { type: 'dir', children: {
+            'lorem-ipsum-app.txt': { type: 'file', content: 'Web app, lorem ipsum stack.' },
+            'dolor-portal.txt': { type: 'file', content: 'Internal portal, sit amet.' },
+            'consectetur-mobile.txt': { type: 'file', content: 'Android app, adipiscing elit.' },
+          }},
+        }},
+      }},
+    },
+  };
+}
+
+class Component extends DCLogic {
+  state = {
+    mode: 'default',
+    termHistory: [],
+    termInput: '',
+    cmdHistory: [],
+    cmdHistoryIndex: -1,
+    booted: false,
+    termTheme: 'light',
+    fs: defaultFs(),
+    cwd: ['home', 'guest'],
+    chatMessages: [],
+    chatInput: '',
+    chatLoading: false,
+    aiSubMode: 'ask',
+    jdInput: '',
+    followUp: null,
+    copyStatus: '',
+  };
+  termRef = React.createRef();
+  chatRef = React.createRef();
+
+  componentDidMount() {
+    try {
+      const raw = localStorage.getItem(FS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.fs && parsed.cwd) this.setState({ fs: parsed.fs, cwd: parsed.cwd });
+      }
+    } catch (e) {}
+  }
+
+  componentDidUpdate() {
+    if (this.termRef.current) this.termRef.current.scrollTop = this.termRef.current.scrollHeight;
+    if (this.chatRef.current) this.chatRef.current.scrollTop = this.chatRef.current.scrollHeight;
+  }
+
+  persistFs(fs, cwd) {
+    try { localStorage.setItem(FS_KEY, JSON.stringify({ fs, cwd })); } catch (e) {}
+  }
+
+  getNode(root, pathArr) {
+    let node = root;
+    for (const seg of pathArr) {
+      if (!node || node.type !== 'dir' || !node.children[seg]) return null;
+      node = node.children[seg];
+    }
+    return node;
+  }
+
+  pushEntry(cmd, fullOutput, links) {
+    links = links || [];
+    return new Promise(resolve => {
+      this.setState(s => ({ termHistory: [...s.termHistory, { cmd, output: '', links }] }), () => {
+        const idx = this.state.termHistory.length - 1;
+        let i = 0;
+        const step = Math.max(1, Math.ceil(fullOutput.length / 240));
+        const timer = setInterval(() => {
+          i += step;
+          const shown = fullOutput.slice(0, i);
+          this.setState(s => {
+            const h = [...s.termHistory];
+            if (!h[idx]) return {};
+            h[idx] = { ...h[idx], output: shown };
+            return { termHistory: h };
+          });
+          if (i >= fullOutput.length) { clearInterval(timer); resolve(); }
+        }, 8);
+      });
+    });
+  }
+
+  async runBoot() {
+    await this.pushEntry(null, 'Booting kennethfranco.com terminal...');
+    await this.pushEntry(null, 'Loading profile... done.');
+    await this.pushEntry(null, 'Connecting guest session... done.');
+    await this.pushEntry(null, "Welcome. Type 'help' to see available commands.");
+  }
+
+  lsOutput() {
+    const node = this.getNode(this.state.fs, this.state.cwd);
+    if (!node) return 'error: invalid directory';
+    const names = Object.keys(node.children || {});
+    if (!names.length) return '(empty)';
+    return names.map(n => node.children[n].type === 'dir' ? n + '/' : n).join('  ');
+  }
+
+  cdCommand(arg) {
+    let target;
+    if (!arg || arg === '~') target = ['home', 'guest'];
+    else if (arg === '/') target = [];
+    else if (arg === '..') target = this.state.cwd.slice(0, -1);
+    else target = [...this.state.cwd, arg];
+    const node = this.getNode(this.state.fs, target);
+    if (target.length && !node) return `cd: no such directory: ${arg}`;
+    if (node && node.type !== 'dir') return `cd: not a directory: ${arg}`;
+    this.setState({ cwd: target });
+    this.persistFs(this.state.fs, target);
+    return '/' + target.join('/');
+  }
+
+  catCommand(arg) {
+    if (!arg) return 'usage: cat <file>';
+    const node = this.getNode(this.state.fs, this.state.cwd);
+    const f = node && node.children[arg];
+    if (!f) return `cat: no such file: ${arg}`;
+    if (f.type === 'dir') return `cat: ${arg} is a directory`;
+    return f.content;
+  }
+
+  mutateFs(fn) {
+    const fsCopy = JSON.parse(JSON.stringify(this.state.fs));
+    const node = this.getNode(fsCopy, this.state.cwd);
+    const result = fn(node);
+    this.setState({ fs: fsCopy });
+    this.persistFs(fsCopy, this.state.cwd);
+    return result;
+  }
+
+  mkdirCommand(arg) {
+    if (!arg) return 'usage: mkdir <name>';
+    return this.mutateFs(node => {
+      if (node.children[arg]) return `mkdir: ${arg} already exists`;
+      node.children[arg] = { type: 'dir', children: {} };
+      return `directory created: ${arg}`;
+    });
+  }
+
+  touchCommand(arg) {
+    if (!arg) return 'usage: touch <name>';
+    return this.mutateFs(node => {
+      if (!node.children[arg]) node.children[arg] = { type: 'file', content: '' };
+      return `file created: ${arg}`;
+    });
+  }
+
+  rmCommand(arg) {
+    if (!arg) return 'usage: rm <name>';
+    return this.mutateFs(node => {
+      if (!node.children[arg]) return `rm: no such file or directory: ${arg}`;
+      delete node.children[arg];
+      return `removed: ${arg}`;
+    });
+  }
+
+  echoRedirect(argStr) {
+    const [content, filename] = argStr.split('>').map(s => s.trim());
+    if (!filename) return 'usage: echo <text> > <file>';
+    return this.mutateFs(node => {
+      node.children[filename] = { type: 'file', content };
+      return `wrote ${content.length} bytes to ${filename}`;
+    });
+  }
+
+  manText(name) {
+    if (!name) return 'usage: man <command>';
+    if (name === 'sudo') return 'SUDO(8)\n  There is no root here. This is a portfolio, not a kernel.';
+    if (name === 'projects') return 'PROJECTS(1)\n  projects            list all projects\n  projects <name>     show project detail';
+    if (ALL_COMMANDS.includes(name)) return `${name.toUpperCase()}(1)\n  see 'help' for a one-line description.`;
+    return `No manual entry for ${name}`;
+  }
+
+  async runCommand(raw) {
+    const cmd = raw.trim();
+    if (!cmd) return;
+    this.setState(s => ({ cmdHistory: [...s.cmdHistory, cmd], cmdHistoryIndex: -1, termInput: '' }));
+    const [word, ...rest] = cmd.split(' ');
+    const argStr = rest.join(' ');
+
+    if (cmd === 'clear') { this.setState({ termHistory: [] }); return; }
+    if (cmd === 'help') { await this.pushEntry(cmd, HELP_TEXT); return; }
+    if (word === 'man') { await this.pushEntry(cmd, this.manText(rest[0])); return; }
+    if (word === 'history') { await this.pushEntry(cmd, this.state.cmdHistory.join('\n') || '(empty)'); return; }
+    if (word === 'theme') {
+      const next = this.state.termTheme === 'dark' ? 'light' : 'dark';
+      this.setState({ termTheme: next });
+      await this.pushEntry(cmd, `Theme set to ${next}.`);
+      return;
+    }
+    if (word === 'pwd') { await this.pushEntry(cmd, '/' + this.state.cwd.join('/')); return; }
+    if (word === 'ls') { await this.pushEntry(cmd, this.lsOutput()); return; }
+    if (word === 'cd') { await this.pushEntry(cmd, this.cdCommand(rest[0])); return; }
+    if (word === 'cat') { await this.pushEntry(cmd, this.catCommand(rest[0])); return; }
+    if (word === 'mkdir') { await this.pushEntry(cmd, this.mkdirCommand(rest[0])); return; }
+    if (word === 'touch') { await this.pushEntry(cmd, this.touchCommand(rest[0])); return; }
+    if (word === 'rm') { await this.pushEntry(cmd, this.rmCommand(rest[0])); return; }
+    if (word === 'echo' && argStr.includes('>')) { await this.pushEntry(cmd, this.echoRedirect(argStr)); return; }
+    if (word === 'echo') { await this.pushEntry(cmd, argStr); return; }
+    if (word === 'projects') {
+      if (rest[0]) {
+        const p = PROJECTS[rest[0]];
+        await this.pushEntry(cmd, p ? `${rest[0]}\n${p.desc}\nStack: ${p.stack}` : `no such project: ${rest[0]}`);
+      } else {
+        await this.pushEntry(cmd, Object.keys(PROJECTS).join('\n') + "\n\nrun 'projects <name>' for details");
+      }
+      return;
+    }
+    if (cmd === 'contact') {
+      await this.pushEntry(cmd, 'Reach me at:', [
+        { label: 'hello@kennethfranco.com', href: 'mailto:hello@kennethfranco.com' },
+        { label: 'LinkedIn', href: '#' },
+        { label: 'GitHub', href: '#' },
+      ]);
+      return;
+    }
+    if (cmd === 'resume') {
+      await this.pushEntry(cmd, 'Resume ready:', [{ label: 'Download resume.pdf', href: '#' }]);
+      return;
+    }
+    if (cmd === 'about') { await this.pushEntry(cmd, 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Software engineer, MIS background, building things end to end.'); return; }
+    if (cmd === 'experience') { await this.pushEntry(cmd, '2024—Present  Company Name One\n2023—2024     Company Name Two\n2022—2023     Company Name Three'); return; }
+    if (cmd === 'skills') { await this.pushEntry(cmd, 'Lorem, Ipsum, Dolor, Sitamet, Consectetur, Adipiscing, Eiusmod, Tempor, Incididunt'); return; }
+    if (cmd === 'whoami') { await this.pushEntry(cmd, 'guest'); return; }
+    if (cmd === 'sudo') { await this.pushEntry(cmd, 'Permission denied: nice try.'); return; }
+    await this.pushEntry(cmd, `command not found: ${cmd}. Type 'help' for a list.`);
+  }
+
+  handleTab() {
+    const val = this.state.termInput;
+    const tokens = val.split(' ');
+    if (tokens.length === 1) {
+      const matches = ALL_COMMANDS.filter(c => c.startsWith(tokens[0]));
+      if (matches.length === 1) this.setState({ termInput: matches[0] + ' ' });
+      return;
+    }
+    const node = this.getNode(this.state.fs, this.state.cwd);
+    const names = node && node.children ? Object.keys(node.children) : [];
+    const last = tokens[tokens.length - 1];
+    const matches = names.filter(n => n.startsWith(last));
+    if (matches.length === 1) {
+      tokens[tokens.length - 1] = matches[0];
+      this.setState({ termInput: tokens.join(' ') });
+    }
+  }
+
+  historyUp() {
+    this.setState(s => {
+      const idx = Math.min(s.cmdHistoryIndex + 1, s.cmdHistory.length - 1);
+      if (idx < 0) return {};
+      return { cmdHistoryIndex: idx, termInput: s.cmdHistory[s.cmdHistory.length - 1 - idx] };
+    });
+  }
+
+  historyDown() {
+    this.setState(s => {
+      const idx = s.cmdHistoryIndex - 1;
+      if (idx < 0) return { cmdHistoryIndex: -1, termInput: '' };
+      return { cmdHistoryIndex: idx, termInput: s.cmdHistory[s.cmdHistory.length - 1 - idx] };
+    });
+  }
+
+  userBubble(content, seen) {
+    return { content, isBot: false, seen, rowStyle: 'display:flex;justify-content:flex-end;', bubbleStyle: 'background:var(--color-accent);color:var(--color-bg);padding:10px 14px;font-size:14px;' };
+  }
+  botBubble(content, tag, jumpSection) {
+    return {
+      content, isBot: true, seen: false, tag: tag || null, jumpSection: jumpSection || null,
+      jumpLabel: jumpSection ? `Jump to ${jumpSection.charAt(0).toUpperCase() + jumpSection.slice(1)}` : null,
+      onJump: jumpSection ? () => this.goToSection(jumpSection) : null,
+      rowStyle: 'display:flex;justify-content:flex-start;align-items:flex-end;gap:10px;',
+      bubbleStyle: 'background:var(--color-surface);color:var(--color-text);padding:10px 14px;font-size:14px;',
+    };
+  }
+
+  goToSection(section) {
+    this.setState({ mode: 'default' });
+    setTimeout(() => {
+      const el = document.getElementById(section);
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 20, behavior: 'smooth' });
+    }, 100);
+  }
+
+  detectTopic(text) {
+    const t = text.toLowerCase();
+    if (t.includes('experience') || t.includes('work') || t.includes('job') || t.includes('company')) return { tag: 'from resume', section: 'experience' };
+    if (t.includes('skill') || t.includes('tech') || t.includes('stack')) return { tag: 'from resume', section: 'skills' };
+    if (t.includes('contact') || t.includes('email') || t.includes('reach')) return { tag: 'from resume', section: 'contact' };
+    if (t.includes('about') || t.includes('who') || t.includes('background')) return { tag: 'from resume', section: 'about' };
+    if (t.includes('project')) return { tag: 'from resume', section: null };
+    return { tag: 'general', section: null };
+  }
+
+  streamBotMessage(fullText, tag, jumpSection) {
+    return new Promise(resolve => {
+      const base = this.botBubble('', tag, jumpSection);
+      this.setState(s => ({ chatMessages: [...s.chatMessages, base] }), () => {
+        const idx = this.state.chatMessages.length - 1;
+        let i = 0;
+        const step = Math.max(1, Math.ceil(fullText.length / 200));
+        const timer = setInterval(() => {
+          i += step;
+          const shown = fullText.slice(0, i);
+          this.setState(s => {
+            const arr = [...s.chatMessages];
+            if (!arr[idx]) return {};
+            arr[idx] = { ...arr[idx], content: shown };
+            return { chatMessages: arr };
+          });
+          if (i >= fullText.length) { clearInterval(timer); resolve(); }
+        }, 12);
+      });
+    });
+  }
+
+  markLastUserSeen(msgs) {
+    const copy = [...msgs];
+    for (let i = copy.length - 1; i >= 0; i--) {
+      if (!copy[i].isBot) { copy[i] = { ...copy[i], seen: true }; break; }
+    }
+    return copy;
+  }
+
+  pickFollowUp() {
+    const pool = ["What does Kenneth do day-to-day?", "What technologies does he use most?", "Is he open to new roles?", "What's his most interesting project?"];
+    const options = pool.filter(q => q !== this.state.followUp);
+    return options[Math.floor(Math.random() * options.length)];
+  }
+
+  async sendChatMessage(textOverride) {
+    const text = (textOverride || this.state.chatInput).trim();
+    if (!text || this.state.chatLoading) return;
+    this.setState(s => ({ chatMessages: [...s.chatMessages, this.userBubble(text, false)], chatInput: '', chatLoading: true, followUp: null }));
+    const system = `You are a Q&A assistant embedded in Kenneth Franco's portfolio site. Answer visitor questions ONLY using this placeholder profile (real content will replace it later):
+Role: Software Engineer. Bio: Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+Experience: Company Name One (2024-Present), Company Name Two (2023-2024), Company Name Three (2022-2023) — each lorem ipsum descriptions.
+Skills: Lorem, Ipsum, Dolor, Sitamet, Consectetur, Adipiscing, Eiusmod, Tempor, Incididunt.
+Contact: hello@kennethfranco.com.
+If asked something not covered, say that info will be added soon. Keep answers under 3 sentences.`;
+    const { tag, section } = this.detectTopic(text);
+    try {
+      const reply = await window.claude.complete({ messages: [{ role: 'user', content: text }], system });
+      this.setState(s => ({ chatMessages: this.markLastUserSeen(s.chatMessages), chatLoading: false }));
+      await this.streamBotMessage(reply, tag, section);
+      this.setState({ followUp: this.pickFollowUp() });
+    } catch (e) {
+      this.setState(s => ({ chatMessages: this.markLastUserSeen(s.chatMessages), chatLoading: false }));
+      await this.streamBotMessage("Sorry, I couldn't reach the assistant.", 'general', null);
+    }
+  }
+
+  async sendJdMessage() {
+    const text = this.state.jdInput.trim();
+    if (!text || this.state.chatLoading) return;
+    this.setState(s => ({ chatMessages: [...s.chatMessages, this.userBubble('Job description pasted (' + text.length + ' chars)', false)], jdInput: '', chatLoading: true }));
+    const system = `You are a job-match assistant on Kenneth Franco's portfolio. Given a pasted job description, compare it against this placeholder profile and reply with which of his skills/experience match, in under 4 sentences:
+Skills: Lorem, Ipsum, Dolor, Sitamet, Consectetur, Adipiscing, Eiusmod, Tempor, Incididunt.
+Experience: Company Name One (2024-Present), Company Name Two (2023-2024), Company Name Three (2022-2023).`;
+    try {
+      const reply = await window.claude.complete({ messages: [{ role: 'user', content: text }], system });
+      this.setState(s => ({ chatMessages: this.markLastUserSeen(s.chatMessages), chatLoading: false }));
+      await this.streamBotMessage(reply, 'general', 'skills');
+    } catch (e) {
+      this.setState(s => ({ chatMessages: this.markLastUserSeen(s.chatMessages), chatLoading: false }));
+      await this.streamBotMessage("Sorry, I couldn't reach the assistant.", 'general', null);
+    }
+  }
+
+  copyConversation() {
+    const transcript = this.state.chatMessages.map(m => (m.isBot ? 'KF Assistant: ' : 'You: ') + m.content).join('\n\n');
+    const done = () => { this.setState({ copyStatus: 'Copied!' }); setTimeout(() => this.setState({ copyStatus: '' }), 2000); };
+    const fail = () => { this.setState({ copyStatus: 'Copy failed' }); setTimeout(() => this.setState({ copyStatus: '' }), 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(transcript).then(done, fail);
+    else fail();
+  }
+
+  renderVals() {
+    const mode = this.state.mode;
+    const activeStyle = 'background:var(--color-accent);color:var(--color-bg);';
+    const inactiveStyle = 'background:transparent;color:var(--color-text);';
+    return {
+      isDefault: mode === 'default',
+      isTerminal: mode === 'terminal',
+      isAI: mode === 'ai',
+      btnStyleDefault: mode === 'default' ? activeStyle : inactiveStyle,
+      btnStyleTerminal: mode === 'terminal' ? activeStyle : inactiveStyle,
+      btnStyleAI: mode === 'ai' ? activeStyle : inactiveStyle,
+      setDefault: () => this.setState({ mode: 'default' }),
+      setTerminal: () => {
+        this.setState({ mode: 'terminal' });
+        if (!this.state.booted) { this.setState({ booted: true }); this.runBoot(); }
+      },
+      setAI: () => this.setState(s => ({ mode: 'ai', chatMessages: s.chatMessages.length ? s.chatMessages : [this.botBubble("Hi, I'm KF's assistant — ask me about experience, skills, or projects.", 'general', null)] })),
+      termHistory: this.state.termHistory,
+      termInput: this.state.termInput,
+      termRef: this.termRef,
+      cwdPath: '/' + this.state.cwd.join('/'),
+      termBg: this.state.termTheme === 'dark' ? '#0e1210' : 'var(--color-bg)',
+      termText: this.state.termTheme === 'dark' ? '#d9f7e2' : 'var(--color-text)',
+      termDivider: this.state.termTheme === 'dark' ? 'rgba(217,247,226,0.25)' : 'var(--color-divider)',
+      termPrompt: this.state.termTheme === 'dark' ? '#7cffa0' : 'var(--color-accent-700)',
+      onTermChange: (e) => this.setState({ termInput: e.target.value }),
+      onTermKeyDown: (e) => {
+        if (e.key === 'Enter') this.runCommand(this.state.termInput);
+        else if (e.key === 'Tab') { e.preventDefault(); this.handleTab(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); this.historyUp(); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); this.historyDown(); }
+      },
+      chatMessages: this.state.chatMessages,
+      chatInput: this.state.chatInput,
+      chatLoading: this.state.chatLoading,
+      chatRef: this.chatRef,
+      onChatChange: (e) => this.setState({ chatInput: e.target.value }),
+      onChatKeyDown: (e) => { if (e.key === 'Enter') this.sendChatMessage(); },
+      sendChat: () => this.sendChatMessage(),
+      isAskMode: this.state.aiSubMode === 'ask',
+      isJdMode: this.state.aiSubMode === 'jd',
+      btnStyleAskMode: this.state.aiSubMode === 'ask' ? activeStyle : inactiveStyle,
+      btnStyleJdMode: this.state.aiSubMode === 'jd' ? activeStyle : inactiveStyle,
+      setAskMode: () => this.setState({ aiSubMode: 'ask' }),
+      setJdMode: () => this.setState({ aiSubMode: 'jd' }),
+      jdInput: this.state.jdInput,
+      onJdChange: (e) => this.setState({ jdInput: e.target.value }),
+      sendJd: () => this.sendJdMessage(),
+      showChips: this.state.chatMessages.length <= 1 && !this.state.chatLoading,
+      suggestedChips: [
+        { label: 'What does Kenneth do?', onClick: () => this.sendChatMessage('What does Kenneth do?') },
+        { label: 'What are his skills?', onClick: () => this.sendChatMessage('What are his skills?') },
+        { label: 'How can I reach him?', onClick: () => this.sendChatMessage('How can I reach him?') },
+      ],
+      followUp: this.state.followUp,
+      onFollowUpClick: () => this.sendChatMessage(this.state.followUp),
+      copyTranscript: () => this.copyConversation(),
+      copyStatus: this.state.copyStatus,
+    };
+  }
+}
+
+</script>
+</body>
+</html>
